@@ -112,14 +112,18 @@ else
     " let g:neoformat_enabled_cpp = ['clangformat']
     " let g:neoformat_enabled_c = ['clangformat']
 
-    Plug 'norcalli/nvim-colorizer.lua'
+    " Plug 'norcalli/nvim-colorizer.lua'
+
+    Plug 'selimacerbas/kitehost.nvim'
+    Plug 'selimacerbas/mdkite.nvim'
+
     call plug#end()
-  endif
 
   " nvim-colorizer
-  lua require 'colorizer'.setup()
+  " lua require 'colorizer'.setup()
 
   " Initialize plugin system
   " :PlugInstall
+  endif
 
 endif
