@@ -27,7 +27,7 @@ configpaths=(
   $FAUTOSETUP/bash/colors.sh
   $FAUTOSETUP/python/aliases.sh
   $FAUTOSETUP/kde/aliases.sh
-  $FAUTOSETUP/docker/aliases_docker.sh
+  $FAUTOSETUP/docker/aliases.sh
 #  $FAUTOSETUP/bash/aliases_sway.sh
   $HOME/.bash_individual_aliases
 )

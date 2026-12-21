@@ -1,5 +1,6 @@
 #!/bin/bash
-if [ -f /bin/i3 ]; then
+
+if command -v i3 >/dev/null 2>&1; then
     alias i3c="$EDITOR ~/.config/i3/config"
-    alias fi3="exec startx $(which i3) -c $FAUTOSETUP/i3/config -- vt$XDG_VTNR"
+    alias fi3="exec startx"
 fi

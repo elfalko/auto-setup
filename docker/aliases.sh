@@ -1,6 +1,6 @@
 #!/bin/bash
 
-if [ -x "$(command -v docker)" ]; then
+if command -v docker >/dev/null 2>&1; then
   alias dps="docker ps"
   alias drm="docker rm -f"
   alias de="docker exec"

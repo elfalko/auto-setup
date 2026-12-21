@@ -67,3 +67,14 @@ vim.lsp.enable('vimls')
 -- grn to rename
 
 vim.api.nvim_set_keymap('n', '<leader>e', '<cmd>lua vim.diagnostic.open_float()<CR>', { noremap=true, silent=true })
+
+
+require("mdkite").setup({
+  -- All options are optional; defaults shown:
+  instance_mode = "takeover", -- "takeover" (one tab) or "multi" (tab per instance)
+  port = 0,                   -- 0 = auto (8421 for takeover, OS-assigned for multi)
+  open_browser = true,
+  default_theme = "dark",     -- "dark" or "light"
+  debounce_ms = 300,
+})
+vim.api.nvim_set_keymap('n', '<leader>md', '<cmd>MdKite<CR>', { noremap=true, silent=true })
