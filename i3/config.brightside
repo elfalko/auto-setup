@@ -112,6 +112,9 @@ set $cmd_reload     restart
 
 set $key_hints      comma
 
+set $key_lock       Escape
+set $key_pwmgr      Escape
+
 ################################################################################
 # machine specific
 

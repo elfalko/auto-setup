@@ -1,9 +1,8 @@
 # screenshot
 # TODO copy to clipboard
-set $path_ss ~/screenshots
 
-set $cmd_screenshot_simple    exec --no-startup-id mkdir -p $path_ss && /bin/bash ~/auto-setup/x/simple_screenshot.sh $path_ss
-set $cmd_screenshot_flameshot exec mkdir -p $path_ss && flameshot gui --path $path_ss
+set $cmd_screenshot_simple    exec --no-startup-id /bin/bash -c 'pss=$HOME/screenshots && mkdir -p $pss && /bin/bash ~/auto-setup/x/simple_screenshot.sh ${pss}'
+set $cmd_screenshot_flameshot exec /bin/bash -c 'pss=$HOME/screenshots && mkdir -p $pss && flameshot gui --path $pss'
 set $cmd_screenshot_grimshot  exec /bin/bash ~/auto-setup/scripts/simple_grimshot.sh
 
 # fire on release

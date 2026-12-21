@@ -24,4 +24,7 @@ for_window [class="SuperSlicer" title="Preferences"] floating disable
 
 # Wireshark
 for_window [title="Wireshark · Open Capture File"] floating disable
-for_window [app_id="wireshark"] floating disable
+for_window [class="wireshark"] floating disable
+
+# rdp
+for_window [title=".*FIDO.*"] floating enable
