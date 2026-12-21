@@ -3,8 +3,8 @@
 # no $EDITOR included yet as that gets set later
 
 # long, all, human readable, extended
-alias l="ls -lahF"
-alias ll="ls -lahF"
+alias l="ls -lahF --color=auto"
+alias ll="ls -lahF --color=auto"
 alias lc="ls -clthF | head"
 
 alias c="clear"
@@ -22,9 +22,7 @@ if [ -f /bin/ag ]; then
 fi
 
 # files
-mkcd(){
-    mkdir -p "$1" && cd -P "$1"
-}
+mkcd(){ mkdir -p "$1" && cd -P "$1"; }
 
 # network
 alias nethelp='echo "ip addr; route -n; sudo dhclient"'
@@ -53,3 +51,6 @@ alias alert='notify-send -i "$([ $? = 0 ] && echo terminal || echo error)" "$(hi
 alias sn="sudo shutdown now"
 
 alias alg="alias | grep -i"
+
+export HISTCONTROL=ignoredups
+
