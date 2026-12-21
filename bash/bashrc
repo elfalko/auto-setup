@@ -1,97 +1,59 @@
 #!/bin/bash
-source ~/auto-setup/bash/env_variables.sh
-source $FAUTOSETUP/bash/general.sh
-
-# ${debian_chroot:+($debian_chroot)}\u@\h:\w\$ 
-
 export PS1="\[\033[1m\]\h:\u:\w \[\033[0m\]"
 
+configpaths=(
+  $HOME/auto-setup/bash/env_variables.sh
+  $FAUTOSETUP/bash/general.sh
+  $FAUTOSETUP/bash/editors.sh
+  $FAUTOSETUP/bash/tmux.sh
+  $FAUTOSETUP/git/git.sh
+  $FAUTOSETUP/bash/jvm.sh
+  $FAUTOSETUP/bash/convenience.sh
+  $FAUTOSETUP/scripts/script_aliases.sh
+  $FAUTOSETUP/bash/ranger.sh
+  $FAUTOSETUP/bash/feh.sh
+  $FAUTOSETUP/timew/timew.sh
+  $FAUTOSETUP/bash/vnc.sh
+  $FAUTOSETUP/bash/x.sh
+  $FAUTOSETUP/bash/serial.sh
+  $FAUTOSETUP/usbsdmux/usbsdmux.sh
+#  $FAUTOSETUP/rubyonrails/rvm.sh
+  $FAUTOSETUP/x/aliases.sh
+  $FAUTOSETUP/i3/aliases.sh
+  $FAUTOSETUP/bash/wsl.sh
+  $FAUTOSETUP/usbsdmux/automux.sh
+  $FAUTOSETUP/devcontainer/aliases.sh
+  $FAUTOSETUP/bash/distrostuff.sh
+  $FAUTOSETUP/bash/colors.sh
+  $FAUTOSETUP/python/aliases.sh
+  $FAUTOSETUP/kde/aliases.sh
+  $FAUTOSETUP/docker/aliases_docker.sh
+#  $FAUTOSETUP/bash/aliases_sway.sh
+  $HOME/.bash_individual_aliases
+)
 
-if [ -d /home/$USER/bin ]; then
-    PATH+="$PATH:/home/$USER/bin"
-fi
-if [ -d /home/$USER/.local/bin ]; then
-    PATH+="$PATH:/home/$USER/.local/bin"
-fi
+for path in "${configpaths[@]}"; do
+  echo "checking $path"
+  if [ -f $path ]; then source $path; fi
+done
 
-source $FAUTOSETUP/bash/editors.sh
 
-# General
-alias ali="$EDITOR $FAUTOSETUP/bash/bashrc; bash"
-# each workplace will have their own stuff, so drop that in here
-alias alii="$EDITOR ~/.bash_individual_aliases; bash"
+for p in /home/$USER/bin $HOME/bin /home/$USER/.local/bin; do
+  if [ -d $p ]; then
+    PATH+="$PATH:$p"
+  fi
+done
 
 # sources all files if they exist
 if [ -d ~/.bash_individual_aliases ]; then
-for file in ~/.bash_individual_aliases/*; do
-  if [ -f "$file" ] ; then
-    . "$file"
-  fi
-done
+  for file in ~/.bash_individual_aliases/*; do
+    if [ -f "$file" ] ; then
+      . "$file"
+    fi
+  done
 fi
-
-# if [ -f ~/.bash_individual_aliases ]; then
-#     . ~/.bash_individual_aliases
-# fi
-
-source $FAUTOSETUP/bash/tmux.sh
-source $FAUTOSETUP/git/git.sh
-source $FAUTOSETUP/bash/jvm.sh
-
-# history - ignore duplicates
-export HISTCONTROL=ignoredups
-
-# jupyter
-# alias jnc="jupyter nbconvert --to script"
-
-source $FAUTOSETUP/bash/convenience.sh
-source $FAUTOSETUP/scripts/script_aliases.sh
-
-source $FAUTOSETUP/bash/ranger.sh
-source $FAUTOSETUP/bash/feh.sh
-source $FAUTOSETUP/timew/timew.sh
-
-source $FAUTOSETUP/bash/vnc.sh
-
-
-source $FAUTOSETUP/bash/x.sh
-source $FAUTOSETUP/bash/serial.sh
-source $FAUTOSETUP/usbsdmux/usbsdmux.sh
-# source $FAUTOSETUP/rubyonrails/rvm.sh
-
-source $FAUTOSETUP/x/aliases.sh
-
-# wms
-source $FAUTOSETUP/bash/wsl.sh
-if [ -f /bin/i3 ]; then
-    alias i3c="$EDITOR ~/.config/i3/config"
-    alias fi3="exec startx $(which i3) -c $FAUTOSETUP/i3/config -- vt$XDG_VTNR"
-fi
-
-if [ -f /usr/bin/startplasma-wayland ]; then
-  source $FAUTOSETUP/kde/aliases.sh
-fi
-
-source $FAUTOSETUP/usbsdmux/automux.sh
-
-source $FAUTOSETUP/devcontainer/aliases.sh
-
-# if [ -f /bin/docker ]; then
-#   source $FAUTOSETUP/docker/aliases_docker.sh
-# fi
-
-# source $FAUTOSETUP/bash/aliases_sway.sh
-# source $FAUTOSETUP/bash/aliases_regolith.sh
-
-# distrostuff based on lsb_release
-source $FAUTOSETUP/bash/distrostuff.sh
-
-source $FAUTOSETUP/bash/colors.sh
-
 if [ -d ~/projects/privateconfig ]; then
   for f in ~/projects/privateconfig/*; do 
     source $f;
   done
 fi
-
-source $FAUTOSETUP/python/aliases.sh
