@@ -33,7 +33,6 @@ configpaths=(
 )
 
 for path in "${configpaths[@]}"; do
-  echo "checking $path"
   if [ -f $path ]; then source $path; fi
 done
 

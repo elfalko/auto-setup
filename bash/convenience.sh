@@ -2,6 +2,10 @@
 
 alias cdas="cd $FAUTOSETUP"
 alias cdbai="cd $HOME/.bash_individual_aliases"
+alias ali="$EDITOR $FAUTOSETUP/bash/bashrc; bash"
+# each workplace will have their own stuff, so drop that in here
+alias alii="$EDITOR ~/.bash_individual_aliases; bash"
+
 
 # if just a path is used, cd there
 shopt -s autocd
